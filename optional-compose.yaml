@@ -69,49 +69,6 @@ services:
         volumes:
             - mssql:/var/opt/mssql
 
-    mongo-db:
-        image: mongo
-        deploy:
-            resources:
-                limits:
-                    cpus: "2"
-                    memory: "2g"
-                reservations:
-                    cpus: "1"
-                    memory: "1g"
-        ports:
-            - "27017:27017"
-        networks:
-            - default
-        environment:
-            MONGO_INITDB_ROOT_USERNAME: root
-            MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
-        volumes:
-            - mongoDB:/data/db
-            - ./mongo:/etc/mongo
-
-    mongo-express:
-        image: mongo-express
-        deploy:
-            resources:
-                limits:
-                    cpus: "2"
-                    memory: "2g"
-                reservations:
-                    cpus: "1"
-                    memory: "1g"
-        ports:
-            - "8081:8081"
-        networks:
-            - default
-        environment:
-            ME_CONFIG_MONGODB_URL: mongodb://root:secret@mongo-db:27017/
-            ME_CONFIG_BASICAUTH_ENABLED: true
-            ME_CONFIG_BASICAUTH_USERNAME: express
-            ME_CONFIG_BASICAUTH_PASSWORD: ${ME_CONFIG_BASICAUTH_PASSWORD}
-        depends_on:
-            - mongo-db
-
     redis:
         image: redis:latest
         restart: unless-stopped
@@ -167,8 +124,6 @@ volumes:
     prometheus:
         driver: local
     mssql:
-        driver: local
-    mongoDB:
         driver: local
 
 networks:

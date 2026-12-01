@@ -46,8 +46,6 @@ extensions:
                     tls:
                         insecure: false
                         ca_file: "/usr/share/jaeger/certs/ca/ca.crt"
-                        cert_file: "/usr/share/jaeger/certs/es01/es01.crt"
-                        key_file: "/usr/share/jaeger/certs/es01/es01.key"
             elasticsearch_storage_archive:
                 elasticsearch:
                     server_urls:
@@ -59,8 +57,6 @@ extensions:
                     tls:
                         insecure: false
                         ca_file: "/usr/share/jaeger/certs/ca/ca.crt"
-                        cert_file: "/usr/share/jaeger/certs/es01/es01.crt"
-                        key_file: "/usr/share/jaeger/certs/es01/es01.key"
                     indices:
                         index_prefix: "jaeger-archive"
         metric_backends:

@@ -12,16 +12,12 @@ exporters:
     otlphttp/jaeger:
         endpoint: "http://jaeger:4318"
     elasticsearch:
-        endpoints: ["http://es01:9200"] # Elasticsearch endpoint
+        endpoints: ["https://es01:9200"]
         logs_index: "otel-logs-%{+yyyy.MM.dd}" # daily index pattern
-        user: ${ELASTIC_USERNAME} # optional if security enabled
-        password: ${ELASTIC_PASSWORD} # optional if security enabled
+        user: ${env:ELASTIC_USERNAME}
+        password: ${env:ELASTIC_PASSWORD}
         tls:
-            insecure: false # disable TLS if using http
-            # /usr/share/otelcol-contrib/certs/
             ca_file: "/usr/share/otelcol-contrib/certs/ca/ca.crt"
-            cert_file: "/usr/share/otelcol-contrib/certs/es01/es01.crt"
-            key_file: "/usr/share/otelcol-contrib/certs/es01/es01.key"
 
 extensions:
     health_check:

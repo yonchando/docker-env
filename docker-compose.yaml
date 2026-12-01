@@ -20,23 +20,16 @@ services:
         user: "0"
         environment:
             - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
-            - KIBANA_PASSWORD=${KIBANA_PASSWORD}
         command: >
             bash -c '/usr/share/setup.sh'
-        healthcheck:
-            test: ["CMD-SHELL", "[ -f config/certs/es01/es01.crt ]"]
-            interval: 1s
-            timeout: 5s
-            retries: 120
         networks:
             - dev
 
     es01:
         depends_on:
             setup:
-                condition: service_healthy
+                condition: service_completed_successfully
         image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
-        restart: always
         volumes:
             - ./elastic-search/certs:/usr/share/elasticsearch/config/certs
             - esdata01:/usr/share/elasticsearch/data
@@ -77,38 +70,9 @@ services:
         networks:
             - dev
 
-    kibana:
-        depends_on:
-            es01:
-                condition: service_healthy
-        image: docker.elastic.co/kibana/kibana:${STACK_VERSION}
-        volumes:
-            - ./elastic-search/certs:/usr/share/kibana/config/certs
-            - kibanadata:/usr/share/kibana/data
-        ports:
-            - ${KIBANA_PORT}:5601
-        environment:
-            - SERVERNAME=kibana
-            - ELASTICSEARCH_HOSTS=https://es01:9200
-            - ELASTICSEARCH_USERNAME=kibana_system
-            - ELASTICSEARCH_PASSWORD=${KIBANA_PASSWORD}
-            - ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES=config/certs/ca/ca.crt
-        mem_limit: ${MEM_LIMIT}
-        healthcheck:
-            test:
-                [
-                    "CMD-SHELL",
-                    "curl -s -I http://localhost:5601 | grep -q 'HTTP/1.1 302 Found'",
-                ]
-            interval: 10s
-            timeout: 10s
-            retries: 120
-        networks:
-            - dev
 
     jaeger:
         image: jaegertracing/jaeger:2.15.1
-        restart: always
         mem_limit: 2g
         ports:
             - "16686:16686"
@@ -121,7 +85,9 @@ services:
             ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
         volumes:
             - "./jaeger/config.yaml:/usr/share/jaeger/config.yaml"
-            - "./elastic-search/certs:/usr/share/jaeger/certs"
+            - "./elastic-search/certs:/usr/share/jaeger/certs:ro"
+        group_add:
+            - "0"
         command: ["--config", "/usr/share/jaeger/config.yaml"]
         depends_on:
             es01:
@@ -129,7 +95,6 @@ services:
 
     otel:
         image: otel/opentelemetry-collector-contrib
-        restart: always
         mem_limit: 1g
         user: "0"
         volumes:
@@ -150,8 +115,6 @@ volumes:
     pgsql:
         driver: local
     esdata01:
-        driver: local
-    kibanadata:
         driver: local
 
 networks:
