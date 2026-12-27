@@ -40,11 +40,27 @@ extensions:
                     indices:
                         index_prefix: "jaeger-main"
                         spans:
-                    tls:
-                        insecure: false
-                        ca_file: "/usr/share/jaeger/certs/ca/ca.crt"
-            elasticsearch_storage_archive:
-                elasticsearch:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
+                        services:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
+                        dependencies:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
+                        sampling:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
+            opensearch_storage_archive:
+                opensearch:
                     server_urls:
                         - http://opensearch:9200
                     indices:

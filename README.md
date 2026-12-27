@@ -28,11 +28,10 @@ login or TLS, so it is only published on `127.0.0.1`. Do not use it in productio
 
 #### Optional (`optional-compose.yaml`)
 
-Elasticsearch (<https://localhost:9201>) and Kibana (<http://localhost:5602>) are
-started only when needed:
+Elasticsearch (<https://localhost:9201>) is started only when needed:
 
 ```sh
-docker compose -f optional-compose.yaml up -d es01 kibana
+docker compose -f optional-compose.yaml up -d es01
 ```
 
 Both files share one project, so do not use `--remove-orphans`: it deletes the

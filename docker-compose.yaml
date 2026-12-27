@@ -74,9 +74,6 @@ services:
             - dev
         volumes:
             - "./jaeger/config.yaml:/usr/share/jaeger/config.yaml"
-            - "./elastic-search/certs:/usr/share/jaeger/certs:ro"
-        group_add:
-            - "0"
         command: ["--config", "/usr/share/jaeger/config.yaml"]
         depends_on:
             opensearch:
@@ -99,7 +96,6 @@ services:
 volumes:
     pgsql:
         driver: local
-    esdata01:
     opensearch-data:
         driver: local
 
