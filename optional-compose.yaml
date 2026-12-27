@@ -119,7 +119,6 @@ services:
             - "5500:5500"
         volumes:
             - oracle:/opt/oracle/oradata
-            - ./OScript.sql:/opt/OSscript.sql
         environment:
             ORACLE_SID: ORCL
             ORACLE_PDB: ORCLPDB1
