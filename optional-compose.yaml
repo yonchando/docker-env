@@ -112,6 +112,19 @@ services:
             MP_SMTP_AUTH_ACCEPT_ANY: 1
             MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
+    oracle:
+        image: container-registry.oracle.com/database/enterprise:19.3.0.0
+        ports:
+            - "1521:1521"
+            - "5500:5500"
+        volumes:
+            - oracle:/opt/oracle/oradata
+            - ./OScript.sql:/opt/OSscript.sql
+        environment:
+            ORACLE_SID: ORCL
+            ORACLE_PDB: ORCLPDB1
+            ORACLE_PWD: oracle
+
     setup:
         image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
         volumes:
@@ -218,6 +231,8 @@ volumes:
     prometheus:
         driver: local
     mssql:
+        driver: local
+    oracle:
         driver: local
     esdata01:
         driver: local
