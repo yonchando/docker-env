@@ -26,39 +26,49 @@ extensions:
 
     jaeger_query:
         storage:
-            traces: elasticsearch_storage
+            traces: opensearch_storage
             metrics: some_metrics_storage
-            traces_archive: elasticsearch_storage_archive
+            traces_archive: opensearch_storage_archive
         max_clock_skew_adjust: 0s
 
     jaeger_storage:
         backends:
-            elasticsearch_storage:
-                elasticsearch:
+            opensearch_storage:
+                opensearch:
                     server_urls:
-                        - https://es01:9200
-                    auth:
-                        basic:
-                            username: "${env:ELASTIC_USERNAME}"
-                            password: "${env:ELASTIC_PASSWORD}"
+                        - http://opensearch:9200
                     indices:
                         index_prefix: "jaeger-main"
+                        spans:
                     tls:
                         insecure: false
                         ca_file: "/usr/share/jaeger/certs/ca/ca.crt"
             elasticsearch_storage_archive:
                 elasticsearch:
                     server_urls:
-                        - https://es01:9200
-                    auth:
-                        basic:
-                            username: "${env:ELASTIC_USERNAME}"
-                            password: "${env:ELASTIC_PASSWORD}"
-                    tls:
-                        insecure: false
-                        ca_file: "/usr/share/jaeger/certs/ca/ca.crt"
+                        - http://opensearch:9200
                     indices:
                         index_prefix: "jaeger-archive"
+                        spans:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
+                        services:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
+                        dependencies:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
+                        sampling:
+                            date_layout: "2006-01-02"
+                            rollover_frequency: "day"
+                            shards: 1
+                            replicas: 0
         metric_backends:
             some_metrics_storage:
                 prometheus:
@@ -85,4 +95,4 @@ processors:
 
 exporters:
     jaeger_storage_exporter:
-        trace_storage: elasticsearch_storage
+        trace_storage: opensearch_storage

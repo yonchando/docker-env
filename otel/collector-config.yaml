@@ -11,13 +11,11 @@ processors:
 exporters:
     otlphttp/jaeger:
         endpoint: "http://jaeger:4318"
-    elasticsearch:
-        endpoints: ["https://es01:9200"]
-        logs_index: "otel-logs-%{+yyyy.MM.dd}" # daily index pattern
-        user: ${env:ELASTIC_USERNAME}
-        password: ${env:ELASTIC_PASSWORD}
-        tls:
-            ca_file: "/usr/share/otelcol-contrib/certs/ca/ca.crt"
+    opensearch:
+        http:
+            endpoint: "http://opensearch:9200"
+        logs_index: "otel-logs"
+        logs_index_time_format: "yyyy.MM.dd" # daily index
 
 extensions:
     health_check:
@@ -37,4 +35,4 @@ service:
         logs:
             receivers: [otlp]
             processors: [batch]
-            exporters: [elasticsearch]
+            exporters: [opensearch]
